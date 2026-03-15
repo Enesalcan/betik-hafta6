@@ -1,0 +1,26 @@
+import requests
+from bs4 import BeautifulSoup
+
+url='https://www.milligazete.com.tr/arsiv'
+r=requests.get(url)
+print(r)
+
+soup=BeautifulSoup(r.content, 'html.parser')
+list2=soup.find_all("div", {"class":"col-lg-6"})
+    for i in list2:
+    for link in i.findAll('a'):
+        my_link=link.get('href')+"\n"
+        bas='https://www.milligazete.com.tr'
+        yeni_link='{}{}'.format(bas,my_link)
+        print(yeni_link)
+        with open("irem.txt", "a",encoding="utf-8") as file:
+            file.write(yeni_link.strip()+'\n'
+urr='https://www.milligazete.com.tr/doviz-kurlarinda-son-durum-dolar-ve-euro-gune-nasil-basladi'
+r=requests.get(urr)
+soup=BeautifulSoup(r.content,'html.parser')
+date=soup.find("time",{"class":"fw-bold"})
+title=soup.find("h1").getText()
+icerik=soup.find("div",{"class":"article-text container-padding"}).find_all('p')
+for i in range(len(icerik):
+    content+=i.getText()
+son=
